@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MMSign | RGB-Event Sign Language Understanding</title>
+  <meta name="description" content="MMSign: an RGB-event benchmark for four sign language understanding tasks, with 6,656 multimodal Chinese sign language videos and multi-granularity annotations.">
+  <meta name="theme-color" content="#193c79">
+  <link rel="canonical" href="https://zhang-pengyu.github.io/MMSign/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="#">MM<span>Sign</span></a><nav aria-label="Main navigation"><a href="#dataset">Dataset</a><a href="#method">Method</a><a href="#resources">Resources</a><a href="https://github.com/zhang-pengyu/MMSign">GitHub</a></nav></header>
+<main id="main">
+<section class="hero">
+  <p class="eyebrow">RGB + EVENTS · FOUR TASKS · ONE FRAMEWORK</p>
+  <h1>RGB-Event Sign Language Understanding</h1>
+  <p class="subtitle">A Multi-Task Benchmark and Unified Framework</p>
+  <p class="authors">Pengyu Zhang<sup>1</sup>, Ana Beatriz Silva Buarque<sup>1,2</sup>, Xingyu Li<sup>1</sup>,<br class="wide"> Xu Jia<sup>3</sup>, Huchuan Lu<sup>3</sup>, Li Cheng<sup>1</sup></p>
+  <p class="affiliations"><span><sup>1</sup> University of Alberta</span><span><sup>2</sup> University of Campinas</span><span><sup>3</sup> Dalian University of Technology</span></p>
+  <div class="actions"><a class="button primary" href="#dataset">Explore MMSign</a><a class="button" href="#resources">Data &amp; code</a><a class="button" href="https://github.com/zhang-pengyu/MMSign">GitHub repository</a></div>
+  <p class="release-note">Dataset and model code coming soon.</p>
+</section>
+<section class="intro wrap" aria-labelledby="overview-title"><p class="eyebrow">OVERVIEW</p><h2 id="overview-title">Appearance and motion.<br>Understanding across tasks.</h2><p>MMSign brings aligned RGB videos and event streams together for Chinese sign language understanding. Its multi-granularity annotations support isolated sign recognition, continuous sign recognition, translation, and temporal sign segmentation. MMSLU learns shared representations to address all four tasks within a unified model.</p></section>
+<section id="dataset" class="section tinted"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">THE MMSIGN BENCHMARK</p><h2>One dataset, four perspectives.</h2></div><p>Aligned multimodal videos with annotations from individual frames to complete sentences.</p></div>
+<div class="stats"><div><strong>6,656</strong><span>Multimodal videos</span></div><div><strong>9</strong><span>Signers</span></div><div><strong>1,376</strong><span>Gloss vocabulary</span></div><div><strong>4</strong><span>Understanding tasks</span></div></div>
+<div class="task-grid">
+<article><span class="tag">ISLR</span><h3>Isolated sign recognition</h3><p>Recognize the gloss expressed in a clip containing a single sign.</p></article>
+<article><span class="tag">CSLR</span><h3>Continuous sign recognition</h3><p>Predict the ordered gloss sequence from a continuous signing video.</p></article>
+<article><span class="tag">SLT</span><h3>Sign language translation</h3><p>Translate a signing video into a Chinese sentence.</p></article>
+<article><span class="tag">TSS</span><h3>Temporal sign segmentation</h3><p>Identify each sign and its temporal boundaries with frame-level predictions.</p></article>
+</div>
+<div class="dataset-details"><div><h3>Aligned RGB and event streams</h3><p>RGB captures spatial appearance; events capture fine-grained motion. The two modalities are aligned in both time and space.</p><h3>Multi-granularity annotations</h3><p>Gloss sequences, Chinese translations, and frame-level gloss annotations connect recognition, translation, and segmentation.</p></div><div class="split"><h3>Dataset splits</h3><table><caption class="sr-only">Number of multimodal videos in each split</caption><thead><tr><th scope="col">Split</th><th scope="col">Videos</th></tr></thead><tbody><tr><th scope="row">Training</th><td>5,475</td></tr><tr><th scope="row">Development</th><td>550</td></tr><tr><th scope="row">Test</th><td>631</td></tr><tr class="total"><th scope="row">Total</th><td>6,656</td></tr></tbody></table></div></div>
+</div></section>
+<section id="method" class="section wrap"><p class="eyebrow">THE MMSLU FRAMEWORK</p><h2>Shared representations.<br>Unified understanding.</h2><p class="lead">MMSLU combines asymmetric multimodal fusion with hierarchical gloss-aware temporal modeling to learn from appearance, motion, and frame-level supervision.</p>
+<figure><a href="assets/framework.png" aria-label="Open the full MMSLU architecture diagram"><img src="assets/framework.png" alt="MMSLU architecture showing RGB and event feature extraction, asymmetric cross-modal fusion, hierarchical gloss-aware temporal modeling, and four task heads." loading="lazy" width="1919" height="666"></a><figcaption>The MMSLU architecture. Select the diagram to view it at full size.</figcaption></figure>
+<div class="method-grid"><article><h3>Asymmetric cross-modal fusion</h3><p>Refine each modality before exchanging complementary appearance and motion information.</p></article><article><h3>Gloss-aware temporal modeling</h3><p>Learn intra-gloss and inter-gloss dependencies with explicit frame-level gloss supervision.</p></article><article><h3>A unified model</h3><p>Share gloss-aware representations across the four task heads for multi-task learning.</p></article></div></section>
+<section id="resources" class="section tinted"><div class="wrap"><p class="eyebrow">RESOURCES</p><h2>Data and code, in one place.</h2><p class="lead">The dataset and model code will be made publicly available here. Download links and usage instructions will be added when released.</p><div class="resource-list"><div><div><h3>MMSign dataset</h3><p>Aligned RGB-event data, annotations, and split definitions.</p></div><span class="status">Coming soon</span></div><div><div><h3>MMSLU model code</h3><p>Training and inference implementation for the unified framework.</p></div><span class="status">Coming soon</span></div><div><div><h3>Project repository</h3><p>Follow the project on GitHub for future releases.</p></div><a class="text-link" href="https://github.com/zhang-pengyu/MMSign">View on GitHub</a></div></div></div></section>
+<section class="contact wrap"><div><p class="eyebrow">CONTACT</p><h2>Questions about MMSign?</h2></div><a class="text-link" href="mailto:pz9@ualberta.ca">Pengyu Zhang · pz9@ualberta.ca</a></section>
+</main>
+<footer class="wrap"><a class="brand" href="#">MM<span>Sign</span></a><p>RGB-Event Sign Language Understanding</p><a href="https://zhang-pengyu.github.io/EVSign/">Related project: EvSign · ECCV 2024</a></footer>
+</body>
+</html>
