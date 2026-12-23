@@ -37,10 +37,10 @@
 <section id="data" class="section"><div class="container is-max-desktop">
 <h2 class="title is-3 has-text-centered">The MMSign Dataset</h2>
 <div id="examples" class="results-carousel">
-<div class="sample"><div class="item"><video data-mask="static/10-7.png" autoplay muted loop playsinline src="static/MMSign-train-10-7.mp4" aria-label="MMSign train-10-7" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/637-1.png" autoplay muted loop playsinline src="static/MMSign-dev-637-1.mp4" aria-label="MMSign dev-637-1" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/179-5.png" autoplay muted loop playsinline src="static/MMSign-test-179-5.mp4" aria-label="MMSign test-179-5" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/136-3.png" autoplay muted loop playsinline src="static/MMSign-train-136-3.mp4" aria-label="MMSign train-136-3" controlslist="nodownload" disablepictureinpicture></video></div>
+<div class="sample"><div class="item"><video data-mask="static/10-7.png" autoplay muted loop playsinline src="static/MMSign-train-10-7.mp4" aria-label="10-7" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/637-1.png" autoplay muted loop playsinline src="static/MMSign-dev-637-1.mp4" aria-label="637-1" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/179-5.png" autoplay muted loop playsinline src="static/MMSign-test-179-5.mp4" aria-label="179-5" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/136-3.png" autoplay muted loop playsinline src="static/MMSign-train-136-3.mp4" aria-label="136-3" controlslist="nodownload" disablepictureinpicture></video></div>
  <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div>
 
 </div>
@@ -105,16 +105,16 @@ document.querySelectorAll('.sample').forEach(sample=>{
  sheet.src=v.dataset.mask;
  function attachColors(video){
   const canvas=document.createElement('canvas');
-  canvas.width=888;canvas.height=854;canvas.className='polarity';canvas.setAttribute('aria-hidden','true');
+  canvas.width=888;canvas.height=794;canvas.className='polarity';canvas.setAttribute('aria-hidden','true');
   video.after(canvas);
   const ctx=canvas.getContext('2d');
   function paint(time){
    if(!sheet.naturalWidth||!video.isConnected||!Number.isFinite(video.duration))return;
    const i=Math.max(0,Math.min(Math.round(time*12.5),Math.round(video.duration*12.5)-1));
-   ctx.drawImage(sheet,(i%10)*408,Math.floor(i/10)*408,408,408,452,110,408,408);
+   ctx.drawImage(sheet,(i%10)*408,Math.floor(i/10)*408,408,408,452,50,408,408);
    for(const [x,color] of [[649,'#ff0000'],[764,'#0000ff']]){
-    ctx.fillStyle='white';ctx.fillRect(x-9,78,18,18);
-    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,87,6.5,0,Math.PI*2);ctx.fill()
+    ctx.fillStyle='white';ctx.fillRect(x-9,18,18,18);
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,27,6.5,0,Math.PI*2);ctx.fill()
    }
   }
   const now=()=>paint(video.currentTime);

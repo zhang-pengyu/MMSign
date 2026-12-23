@@ -8,7 +8,7 @@
 .sample{width:33.333%;flex:none}
 .sample p{font-size:.92rem;margin:10px 5px}
 .sample a{color:#1669aa!important;text-decoration:underline}
-.sample video{display:block;width:100%;aspect-ratio:888/854}
+.sample video{display:block;width:100%;aspect-ratio:888/794}
 .table td:not(:first-child),.table th:not(:first-child){text-align:right}
 .section+.section{padding-top:1rem}
 footer p{font-size:.93rem}
