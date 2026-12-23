@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MMSign | RGB-Event Sign Language Understanding</title>
+<meta name="description" content="MMSign pairs RGB video and events for Chinese sign language recognition, translation and temporal segmentation.">
+<link rel="stylesheet" href="static/fonts.css"><link rel="stylesheet" href="static/bulma.css"><link rel="stylesheet" href="static/index.css"><link rel="stylesheet" href="static/mmsign.css">
+</head><body>
+<nav class="navbar" aria-label="Research links"><div class="navbar-menu"><div class="navbar-start" style="flex-grow:1;justify-content:center">
+<a class="navbar-item" aria-label="Pengyu Zhang homepage" href="https://pengyuzhang.me/"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M1 11L12 2l11 9-2 2-2-2v10h-5v-7h-4v7H5V11l-2 2z"/></svg></span></a>
+<div class="navbar-item has-dropdown is-hoverable"><button class="navbar-link" aria-expanded="false">More Research</button>
+<div class="navbar-dropdown"><a class="navbar-item" href="https://zhang-pengyu.github.io/EVSign/">EvSign</a></div></div>
+</div></div></nav>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          
+<h1 class="title is-1 publication-title">RGB-Event Sign Language Understanding:<span class="title-second">A Multi-Task Benchmark and Unified Framework</span></h1>
+<div class="is-size-5 publication-authors"><span class="author-block"><span class="person">Pengyu Zhang</span><sup>1</sup></span>, <span class="author-block"><span class="person">Ana Beatriz Silva Buarque</span><sup>1,2</sup></span>, <span class="author-block"><span class="person">Xingyu Li</span><sup>1</sup></span>, <span class="author-block"><span class="person">Xu Jia</span><sup>3</sup></span>, <span class="author-block"><span class="person">Huchuan Lu</span><sup>3</sup></span>, <span class="author-block"><span class="person">Li Cheng</span><sup>1</sup></span></div>
+<div class="is-size-5 publication-authors"><span class="author-block"><sup>1</sup>University of Alberta</span>, <span class="author-block"><sup>2</sup>University of Campinas</span>, <span class="author-block"><sup>3</sup>Dalian University of Technology</span></div>
+<div class="column has-text-centered"><div class="publication-links"><span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="#abstract"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M2 3h20v4H2zM2 10h20v2H2zM2 15h20v2H2zM2 20h12v2H2z"/></svg></span><span>Abstract</span></a></span> <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="#examples"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M2 4h14v16H2zM18 9l5-4v14l-5-4z"/></svg></span><span>Videos</span></a></span> <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://github.com/zhang-pengyu/MMSign"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1a2.5 2.5 0 0 1 .8-1.5c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.4 4.7 18.4 5 18.4 5c.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v2.9c0 .3.2.6.8.5A11 11 0 0 0 12 1"/></svg></span><span>GitHub</span></a></span> <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="#resources"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M2 3h20v18H2zm2 2v13l5-6 3 3 3-5 5 7V5zm4 1a2 2 0 1 0 .1 4A2 2 0 0 0 8 6"/></svg></span><span>Data &amp; Code</span></a></span></div></div>
+</div></div></div></div></section>
+
+<section id="overview" class="container is-max-desktop">
+ <figure class="has-text-centered">
+  <a class="zoom" href="static/fig1.png"><img src="static/fig1.png" alt="Figure 1. Top: MMSign pairs RGB and events with glosses, translations and sign boundaries. Bottom: MMSLU learns all four tasks from the two streams."></a>
+  <figcaption><strong>Figure 1. Overview.</strong> The MMSign benchmark (top) provides paired RGB and event data with three levels of annotation. The MMSLU framework (bottom) uses these annotations to learn four sign language tasks in a single model.</figcaption>
+ </figure>
+</section>
+<section class="section" id="abstract"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+<h2 class="title is-3 has-text-centered">Abstract</h2><div class="content has-text-justified">
+<p>Sign language understanding (SLU) aims to interpret sign language at multiple levels, including isolated sign language recognition, continuous sign language recognition, sign language translation, and temporal sign segmentation. Most methods rely on RGB videos, which suffer from severe blur and limited temporal resolution under rapid hand movements. Recently, event cameras have emerged as a promising complement to RGB for capturing fine-grained motion.</p>
+<p>However, RGB-event (RGB-E) SLU is still at an early stage. Current methods mainly focus on a single task, while effectively integrating two heterogeneous modalities remains challenging. Moreover, the lack of frame-level gloss annotations has limited the unified models to recognition and translation, leaving temporal sign segmentation unexplored.</p>
+<p>In this paper, we advance unified multimodal SLU from both data and model perspectives. First, we introduce MMSign, the first RGB-E benchmark covering all four tasks. It comprises 6,656 RGB-E pairs with multi-granularity annotations, including gloss sequences, Chinese translations, and frame-level gloss annotations.</p>
+<p>Second, we propose MMSLU, a unified framework that addresses those tasks in a single model. It adopts Asymmetric Cross-Modal Fusion, which refines each modality before exchanging complementary information, and Hierarchical Gloss-Aware Temporal Modeling, which learns intra- and inter-gloss dependencies under frame-level gloss supervision. Extensive experiments on MMSign and four public benchmarks demonstrate the effectiveness of MMSLU and the benefits of multi-task learning. The data and code will be publicly available on our <a href="#resources">project page</a>.</p>
+</div></div></div></div></section>
+<section id="data" class="section"><div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered">The MMSign Dataset</h2>
+<div id="examples" class="results-carousel">
+<div class="sample"><div class="item"><video data-mask="static/10-7.png" autoplay muted loop playsinline src="static/MMSign-train-10-7.mp4" aria-label="MMSign train-10-7" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/637-1.png" autoplay muted loop playsinline src="static/MMSign-dev-637-1.mp4" aria-label="MMSign dev-637-1" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/179-5.png" autoplay muted loop playsinline src="static/MMSign-test-179-5.mp4" aria-label="MMSign test-179-5" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/136-3.png" autoplay muted loop playsinline src="static/MMSign-train-136-3.mp4" aria-label="MMSign train-136-3" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div>
+
+</div>
+<div class="content highlights">
+<h3 class="title is-4">Dataset highlights</h3>
+<ul>
+<li><strong>Paired RGB and event recordings.</strong> Nine signers produced 6,656 Chinese sign language videos. The release includes enhanced images, cropped events grouped by frame, and voxel grids with five temporal bins.</li>
+<li><strong>Three annotation levels.</strong> Each recording includes an ordered gloss sequence, a Chinese translation, and frame-level gloss boundaries. The dataset contains 35,054 gloss instances from a vocabulary of 1,376 glosses.</li>
+<li><strong>Four tasks.</strong> The same recordings support isolated sign recognition (ISLR), continuous sign recognition (CSLR), sign language translation (SLT), and temporal sign segmentation (TSS).</li>
+</ul></div>
+<div class="table-container"><table class="table is-fullwidth"><caption>Dataset splits</caption><thead><tr><th>Split</th><th>Videos</th><th>Frames</th></tr></thead><tbody>
+<tr><td>Training</td><td>5,475</td><td>605,366</td></tr><tr><td>Development</td><td>550</td><td>63,926</td></tr><tr><td>Test</td><td>631</td><td>74,536</td></tr>
+</tbody><tfoot><tr><th>Total</th><th>6,656</th><th>743,828</th></tr></tfoot></table></div>
+</div></section>
+<section class="section" id="architecture"><div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered">MMSLU Architecture</h2>
+<a class="zoom" href="static/fig_MMSLU.png"><img src="static/fig_MMSLU.png" alt="MMSLU architecture with separate RGB and event backbones, asymmetric cross-modal fusion, hierarchical temporal modeling, and four task heads"></a>
+<div class="content highlights"><h3 class="title is-4">Model highlights</h3>
+<ul>
+<li><strong>Separate visual encoders.</strong> An RGB backbone extracts appearance cues, while a sparse event backbone captures motion from voxel grids.</li>
+<li><strong>Asymmetric Cross-Modal Fusion (ACMF).</strong> Each branch refines its features before fusion. Motion guides the RGB branch, and appearance guides the event branch.</li>
+<li><strong>Hierarchical Gloss-Aware Temporal Modeling (HGTM).</strong> Frame-level supervision helps the model group frames within each sign and learn dependencies between signs.</li>
+<li><strong>Shared representations.</strong> Four task heads use the same gloss-aware tokens for recognition, translation, and segmentation.</li>
+</ul></div></div></section>
+<section id="resources" class="section"><div class="container is-max-desktop"><h2 class="title is-3">Data and Code</h2>
+<div class="resource-list"><div class="dataset-release"><div class="release-title"><h3 id="dataset-heading">MMSign dataset</h3><span class="status">Coming soon</span></div>
+<p>To match RGB frames with events and voxel grids, use the same split (train, dev, or test), sample ID, and frame number.</p>
+<ul class="archives" aria-labelledby="dataset-heading">
+<li><div><strong>image.zip</strong><p>RGB video frames.</p></div></li>
+<li><div><strong>raw_event.zip</strong><p>The event stream corresponding to each frame, with events stored as (t, x, y, p).</p></div></li>
+<li><div><strong>voxel_grid.zip</strong><p>One voxel grid per frame (num_bins=5).</p></div></li>
+<li><div><strong>annotation.zip</strong><p>Gloss sequences, Chinese translations, and start and end frames for each gloss. Includes split assignments and vocabulary files.</p></div></li>
+</ul></div><div><div><h3>MMSLU model code</h3><p>Training and inference implementation for the unified framework.</p></div><span class="status">Coming soon</span></div><div><div><h3>Project repository</h3><p>Follow the project on GitHub for future releases.</p></div><a class="text-link" href="https://github.com/zhang-pengyu/MMSign">View on GitHub</a></div></div>
+</div></section>
+<section class="section" id="contact"><div class="container is-max-desktop"><h2 class="title is-3">Contact</h2>
+<p>For questions about MMSign or MMSLU, please contact Pengyu Zhang at <a href="mailto:pz9@ualberta.ca">pz9@ualberta.ca</a>.</p></div></section>
+<section class="section" id="license"><div class="container is-max-desktop content"><h2 class="title is-3">License</h2>
+<p>The MMSign dataset is licensed under the <a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)</a>.</p>
+<p>The website layout is adapted from <a href="https://nerfies.github.io/">Nerfies</a> by Keunhong Park et al. The <a href="https://github.com/nerfies/nerfies.github.io">template</a> and its layout modifications are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. This applies only to the website template.</p>
+</div></section>
+<dialog id="viewer"><button type="button" aria-label="Close enlarged view">×</button><div></div></dialog>
+<script>
+const menu=document.querySelector('.has-dropdown'),trigger=menu.querySelector('button');
+function expand(v){menu.classList.toggle('is-active',v);trigger.setAttribute('aria-expanded',String(v))}
+trigger.onclick=()=>expand(!menu.classList.contains('is-active'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
+
+const viewer=document.querySelector('#viewer'),stage=viewer.querySelector('div');
+let resume;
+function show(el){stage.replaceChildren(el);viewer.showModal()}
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onclose=()=>{stage.replaceChildren();if(resume)resume.play().catch(()=>{});resume=null};
+document.querySelectorAll('.zoom').forEach(a=>a.onclick=e=>{
+ e.preventDefault();show(a.querySelector('img').cloneNode())
+});
+document.querySelectorAll('.sample').forEach(sample=>{
+ const v=sample.querySelector('video'),btn=sample.querySelector('.play');
+ v.addEventListener("contextmenu",e=>e.preventDefault());
+ const sheet=new Image();
+ sheet.src=v.dataset.mask;
+ function attachColors(video){
+  const canvas=document.createElement('canvas');
+  canvas.width=888;canvas.height=854;canvas.className='polarity';canvas.setAttribute('aria-hidden','true');
+  video.after(canvas);
+  const ctx=canvas.getContext('2d');
+  function paint(time){
+   if(!sheet.naturalWidth||!video.isConnected||!Number.isFinite(video.duration))return;
+   const i=Math.max(0,Math.min(Math.round(time*12.5),Math.round(video.duration*12.5)-1));
+   ctx.drawImage(sheet,(i%10)*408,Math.floor(i/10)*408,408,408,452,110,408,408);
+   for(const [x,color] of [[649,'#ff0000'],[764,'#0000ff']]){
+    ctx.fillStyle='white';ctx.fillRect(x-9,78,18,18);
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,87,6.5,0,Math.PI*2);ctx.fill()
+   }
+  }
+  const now=()=>paint(video.currentTime);
+  sheet.decode().then(now);video.addEventListener('loadeddata',now);
+  if(video.requestVideoFrameCallback){
+   function next(_,info){if(!video.isConnected)return;paint(info.mediaTime);video.requestVideoFrameCallback(next)}
+   video.requestVideoFrameCallback(next)
+  }else{
+   function tick(){if(video.isConnected){now();requestAnimationFrame(tick)}}
+   tick()
+  }
+ }
+ attachColors(v);
+ const update=()=>btn.textContent=v.paused?'Play':'Pause';
+ v.onplay=v.onpause=update;update();
+ btn.onclick=()=>v.paused?v.play():v.pause();
+ function large(){
+ const copy=v.cloneNode();copy.addEventListener("contextmenu",e=>e.preventDefault());copy.autoplay=false;copy.controls=true;copy.muted=true;
+ const start=v.currentTime;resume=v.paused?null:v;v.pause();
+ copy.onloadedmetadata=()=>{copy.currentTime=start;if(resume)copy.play().catch(()=>{})};
+ show(copy);attachColors(copy)
+ }
+ sample.querySelector('.expand').onclick=large;
+ v.addEventListener('pointerup',e=>{
+   if(e.pointerType==='mouse' && matchMedia('(hover:hover)').matches)return;
+   sample.classList.toggle('tapped');
+ });
+ document.addEventListener('pointerdown',e=>{
+   if(!sample.contains(e.target))sample.classList.remove('tapped')
+ });
+ sample.onkeydown=e=>{if(e.key==='Escape'){sample.classList.remove('tapped');document.activeElement.blur()}};
+
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
+});
+</script></body></html>
