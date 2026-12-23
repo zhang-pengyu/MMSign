@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MMSign | RGB-Event Sign Language Understanding</title>
 <meta name="description" content="MMSign pairs RGB video and events for Chinese sign language recognition, translation and temporal segmentation.">
-<link rel="stylesheet" href="static/fonts.css"><link rel="stylesheet" href="static/bulma.css"><link rel="stylesheet" href="static/index.css"><link rel="stylesheet" href="static/mmsign.css">
+<link rel="stylesheet" href="static/fonts.css?v=a29749d5fae6"><link rel="stylesheet" href="static/bulma.css?v=58b286592209"><link rel="stylesheet" href="static/index.css?v=747bae5899d9"><link rel="stylesheet" href="static/mmsign.css?v=3b8ca1961988">
 </head><body>
 <nav class="navbar" aria-label="Research links"><div class="navbar-menu"><div class="navbar-start" style="flex-grow:1;justify-content:center">
 <a class="navbar-item" aria-label="Pengyu Zhang homepage" href="https://pengyuzhang.me/"><span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M1 11L12 2l11 9-2 2-2-2v10h-5v-7h-4v7H5V11l-2 2z"/></svg></span></a>
@@ -23,7 +23,7 @@
 
 <section id="overview" class="container is-max-desktop">
  <figure class="has-text-centered">
-  <a class="zoom" href="static/fig1.png"><img src="static/fig1.png" alt="Figure 1. Top: MMSign pairs RGB and events with glosses, translations and sign boundaries. Bottom: MMSLU learns all four tasks from the two streams."></a>
+  <a class="zoom" href="static/fig1.png?v=13b030c619d0"><img src="static/fig1.png?v=13b030c619d0" alt="Figure 1. Top: MMSign pairs RGB and events with glosses, translations and sign boundaries. Bottom: MMSLU learns all four tasks from the two streams."></a>
   <figcaption><strong>Figure 1. Overview.</strong> The MMSign benchmark (top) provides paired RGB and event data with three levels of annotation. The MMSLU framework (bottom) uses these annotations to learn four sign language tasks in a single model.</figcaption>
  </figure>
 </section>
@@ -37,10 +37,10 @@
 <section id="data" class="section"><div class="container is-max-desktop">
 <h2 class="title is-3 has-text-centered">The MMSign Dataset</h2>
 <div id="examples" class="results-carousel">
-<div class="sample"><div class="item"><video data-mask="static/10-7.png" autoplay muted loop playsinline src="static/MMSign-train-10-7.mp4" aria-label="10-7" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/637-1.png" autoplay muted loop playsinline src="static/MMSign-dev-637-1.mp4" aria-label="637-1" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/179-5.png" autoplay muted loop playsinline src="static/MMSign-test-179-5.mp4" aria-label="179-5" controlslist="nodownload" disablepictureinpicture></video></div>
- <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/136-3.png" autoplay muted loop playsinline src="static/MMSign-train-136-3.mp4" aria-label="136-3" controlslist="nodownload" disablepictureinpicture></video></div>
+<div class="sample"><div class="item"><video data-mask="static/10-7.png?v=1c83d0a8bd25" autoplay muted loop playsinline src="static/MMSign-train-10-7.mp4?v=0e0cfe28102d" aria-label="10-7" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/637-1.png?v=9e0bd9f8bd2e" autoplay muted loop playsinline src="static/MMSign-dev-637-1.mp4?v=93377be7fa40" aria-label="637-1" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/179-5.png?v=5d53b0b3e428" autoplay muted loop playsinline src="static/MMSign-test-179-5.mp4?v=866960d8f993" aria-label="179-5" controlslist="nodownload" disablepictureinpicture></video></div>
+ <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div><div class="sample"><div class="item"><video data-mask="static/136-3.png?v=ee6aae2f7973" autoplay muted loop playsinline src="static/MMSign-train-136-3.mp4?v=6d42a2fd5051" aria-label="136-3" controlslist="nodownload" disablepictureinpicture></video></div>
  <div class="controls"><button class="play" type="button">Pause</button><button class="expand" type="button">Enlarge</button></div></div>
 
 </div>
@@ -57,7 +57,7 @@
 </div></section>
 <section class="section" id="architecture"><div class="container is-max-desktop">
 <h2 class="title is-3 has-text-centered">MMSLU Architecture</h2>
-<a class="zoom" href="static/fig_MMSLU.png"><img src="static/fig_MMSLU.png" alt="MMSLU architecture with separate RGB and event backbones, asymmetric cross-modal fusion, hierarchical temporal modeling, and four task heads"></a>
+<a class="zoom" href="static/fig_MMSLU.png?v=99d0a1534421"><img src="static/fig_MMSLU.png?v=99d0a1534421" alt="MMSLU architecture with separate RGB and event backbones, asymmetric cross-modal fusion, hierarchical temporal modeling, and four task heads"></a>
 <div class="content highlights"><h3 class="title is-4">Model highlights</h3>
 <ul>
 <li><strong>Separate visual encoders.</strong> An RGB backbone extracts appearance cues, while a sparse event backbone captures motion from voxel grids.</li>
